@@ -1,0 +1,56 @@
+# Register a device
+POST http://esp32gate.local/register
+Content-Type: application/json
+
+{
+  "ip": "192.168.1.123",
+  "mac": "AA:BB:CC:DD:EE:FF"
+}
+
+###
+
+# List registered devices
+GET http://esp32gate.local/devices
+
+###
+
+# Get root endpoint listing all routes
+GET http://esp32gate.local/
+
+###
+
+# [TRIGGER] Tell a camera to take a photo (new method)
+# The camera should then POST the image to /upload-image
+GET http://esp32gate.local/capture?ip=192.168.1.123
+
+### 
+
+# [PUSH] Endpoint for the camera to upload its image
+# This is a placeholder on the ESP32 gateway and will not save the image.
+# You can't easily test this from a REST client without sending raw image data.
+POST http://esp32gate.local/upload-image
+Content-Type: image/jpeg
+
+< /path/to/your/image.jpg
+
+###
+
+# Test endpoint
+GET http://esp32gate.local/test
+
+###
+
+# Test an unknown URL to see the Not Found handler
+GET http://esp32gate.local/some-random-path
+
+###
+
+POST http://192.168.11.168:3000/register
+Content-Type: application/json
+
+{
+  "ip": "192.168.1.123",
+  "mac": "AA:BB:CC:DD:EE:FF"
+}
+
+###
