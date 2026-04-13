@@ -252,12 +252,28 @@ void handleNewMessages(int numNewMessages) {
 
 void setup() {
   Serial.begin(115200);
+  WiFi.setSleep(false); // Memaksa WiFi tetap terjaga 100%
+  WiFi.setAutoReconnect(true); // Biar dia usaha sendiri kalau putus
+  WiFi.persistent(true);
+  // --- KONFIGURASI IP TETAP (STATIC) ---
+  IPAddress local_IP(192, 168, 1, 107);
+  IPAddress gateway(192, 168, 1, 1);
+  IPAddress subnet(255, 255, 255, 0);
+  IPAddress primaryDNS(8, 8, 8, 8); 
+
+  if (!WiFi.config(local_IP, gateway, subnet, primaryDNS)) {
+    Serial.println("Gagal set Static IP");
+  }
+  // -------------------------------------
+
   client.setInsecure();
-  delay(5000);
-  
   WiFi.begin(ssid, password);
   while (WiFi.status() != WL_CONNECTED) { delay(500); Serial.print("."); }
-  Serial.println("\nWiFi Connected. IP: " + WiFi.localIP().toString());
+  
+  // WAJIB: S3 butuh ini biar nggak gampang 'refused' saat standby
+  WiFi.setSleep(false); 
+
+  Serial.println("\nWiFi OK. IP Gateway: 192.168.1.107");
 
   // Sinkronisasi Waktu (NTP) dengan penahanan loop
   Serial.print("Menunggu sinkronisasi waktu NTP");
